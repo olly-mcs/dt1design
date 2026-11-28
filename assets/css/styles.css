@@ -197,7 +197,7 @@ p { margin: 0 0 1em; }
 /* Hero visual */
 .hero-visual { position: relative; min-height: 520px; display: grid; place-items: center; }
 .hero-circle {
-  position: absolute; right: 0; top: 50%;
+  position: absolute; right: 48px; top: 50%;
   width: min(88%, 460px); aspect-ratio: 1;
   transform: translateY(-50%);
   border-radius: 50%;
@@ -299,25 +299,16 @@ p { margin: 0 0 1em; }
 .float-rank small { color: var(--sage); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
 .no-anim, .no-anim * { transition: none !important; }
 
-.showcase-controls {
-  position: absolute; inset: 0;
-  pointer-events: none;
-}
 .showcase-btn {
-  position: absolute; top: 50%;
+  position: absolute; z-index: 3; top: 50%; right: -8px;
   width: 44px; height: 72px;
   display: grid; place-items: center;
   padding: 0; border: 0; background: none; cursor: pointer;
   color: var(--blush-deep);
-  pointer-events: auto;
   transform: translateY(-50%);
   transition: color .3s, transform .3s;
 }
-.showcase-btn[data-dir="-1"] { left: -60px; }
-.showcase-btn[data-dir="1"] { right: -60px; }
-.showcase-btn:hover { color: var(--rose); }
-.showcase-btn[data-dir="-1"]:hover { transform: translate(-4px, -50%); }
-.showcase-btn[data-dir="1"]:hover { transform: translate(4px, -50%); }
+.showcase-btn:hover { color: var(--rose); transform: translate(4px, -50%); }
 .showcase-btn svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Marquee */
@@ -563,10 +554,9 @@ p { margin: 0 0 1em; }
   .hero-visual { min-height: 380px; }
   .float-card { padding: 9px 13px; font-size: 0.75rem; }
   .float-rank { right: -6px; top: -40px; }
-  .showcase { width: calc(100% - 84px); justify-self: center; }
-  .showcase-btn { width: 36px; }
-  .showcase-btn[data-dir="-1"] { left: -42px; }
-  .showcase-btn[data-dir="1"] { right: -42px; }
+  .showcase { width: calc(100% - 52px); }
+  .hero-circle { right: 40px; }
+  .showcase-btn { width: 36px; right: -6px; }
   .mock-menu span:nth-child(n+4) { display: none; }
   .contact-form { grid-template-columns: 1fr; }
   .card { padding: 28px 24px; }

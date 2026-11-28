@@ -82,7 +82,7 @@
       current = nextIndex;
     };
 
-    showcase.querySelectorAll('.showcase-btn').forEach(function (btn) {
+    document.querySelectorAll('.showcase-btn').forEach(function (btn) {
       btn.addEventListener('click', function () { go(Number(btn.getAttribute('data-dir'))); });
     });
 
