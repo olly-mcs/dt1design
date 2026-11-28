@@ -44,6 +44,78 @@
     items.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  // Hero showcase slider
+  var showcase = document.querySelector('.showcase');
+  if (showcase) {
+    var slides = showcase.querySelectorAll('.slide');
+    var caption = showcase.querySelector('.showcase-caption');
+    var captionText = caption && caption.querySelector('span');
+    var current = 0;
+    var busy = false;
+
+    var nameOf = function (slide) {
+      return slide.getAttribute('aria-label').replace(/^\d+ of \d+: /, '');
+    };
+
+    var go = function (dir) {
+      if (busy || slides.length < 2) return;
+      busy = true;
+      var from = slides[current];
+      var nextIndex = (current + dir + slides.length) % slides.length;
+      var to = slides[nextIndex];
+      var dist = dir > 0 ? 80 : -80;
+
+      // Place the incoming slide off to the side without animating.
+      to.classList.add('no-anim');
+      to.classList.remove('is-leaving');
+      to.style.setProperty('--from', dist + 'px');
+      void to.offsetWidth;
+      to.classList.remove('no-anim');
+
+      from.style.setProperty('--to', -dist + 'px');
+      from.classList.remove('is-active');
+      from.classList.add('is-leaving');
+      from.setAttribute('aria-hidden', 'true');
+
+      to.classList.add('is-active');
+      to.removeAttribute('aria-hidden');
+
+      if (caption && captionText) {
+        caption.classList.add('is-changing');
+        setTimeout(function () {
+          captionText.textContent = nameOf(to);
+          caption.classList.remove('is-changing');
+        }, 350);
+      }
+
+      setTimeout(function () {
+        from.classList.remove('is-leaving');
+        busy = false;
+      }, 900);
+      current = nextIndex;
+    };
+
+    showcase.querySelectorAll('.showcase-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { go(Number(btn.getAttribute('data-dir'))); });
+    });
+
+    showcase.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    });
+
+    // Swipe on touch screens
+    var startX = null;
+    var stage = showcase.querySelector('.showcase-stage');
+    stage.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      startX = null;
+    });
+  }
+
   // Contact form — placeholder handler until a form service is connected.
   var form = document.querySelector('.contact-form');
   if (form && form.getAttribute('action') === '#') {
