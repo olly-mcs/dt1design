@@ -433,7 +433,10 @@ p { margin: 0 0 1em; }
   font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
   padding: 6px 16px; border-radius: 999px; white-space: nowrap;
 }
-.pricing-note { text-align: center; color: var(--plum-soft); font-size: 0.9rem; margin-top: 36px; }
+.pricing-note { text-align: center; color: var(--plum-soft); font-size: 0.82rem; line-height: 1.6; max-width: 640px; margin: 30px auto 0; }
+.pricing-note sup, .fn-ref sup { font-size: 0.75em; line-height: 0; color: var(--rose-dark); margin-right: 2px; }
+.fn-ref { text-decoration: none; margin-left: 1px; }
+.plan-featured .fn-ref sup { color: var(--blush); }
 
 /* Who */
 .who { background: var(--sage-soft); }
