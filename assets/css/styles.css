@@ -699,3 +699,39 @@ p { margin: 0 0 1em; }
   .date-badge-lg { --d: 104px; }
   .date-badge-lg .date-month { font-size: 1.35rem; }
 }
+
+/* =========================================================
+   About
+   ========================================================= */
+.about-hero {
+  padding: clamp(50px, 8vw, 100px) 0 0;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 0%, rgba(243,220,213,0.75), transparent 70%),
+    var(--ivory);
+}
+.about-hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); max-width: 14em; margin: 0 auto 0.5em; }
+.about-hero .lede { margin: 0 auto; }
+.team { padding-top: clamp(40px, 6vw, 70px); padding-bottom: clamp(20px, 3vw, 40px); }
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1020px; }
+.person {
+  background: var(--white); border: 1px solid rgba(61,42,49,0.06);
+  border-radius: var(--radius-lg); padding: 40px 40px 36px;
+  box-shadow: var(--shadow-soft); text-align: center;
+}
+.avatar {
+  width: 170px; height: 170px; margin: 0 auto 26px; border-radius: 50%;
+  background: var(--blush); overflow: hidden;
+  display: grid; place-items: end center;
+}
+.avatar-figure { width: 82%; height: 82%; fill: var(--blush-deep); stroke: none; }
+.avatar-figure path { fill: var(--blush-deep); }
+.person h2 { font-size: 2rem; margin-bottom: 0.2em; }
+.person-role { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; color: var(--rose-dark); margin-bottom: 1.2em; }
+.person p:not(.person-role) { color: var(--plum-soft); text-align: left; }
+.together { max-width: 820px; margin: clamp(40px, 6vw, 70px) auto 0; text-align: center; }
+.together p { font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.5; color: var(--plum); text-wrap: pretty; }
+@media (max-width: 760px) {
+  .team-grid { grid-template-columns: 1fr; }
+  .person { padding: 32px 24px 28px; }
+}
