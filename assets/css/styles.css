@@ -407,7 +407,7 @@ p { margin: 0 0 1em; }
   text-align: center;
 }
 .plan h3 { font-size: 2rem; margin-top: 1.2rem; }
-.plan-for { color: var(--plum-soft); font-size: 0.95rem; min-height: 6.8em; margin-bottom: 1.4em; }
+.plan-for { color: var(--plum-soft); font-size: 0.95rem; min-height: 6.8em; margin-bottom: 1.4em; text-wrap: pretty; }
 .plan-monthly { color: var(--rose-dark); font-weight: 500; font-size: 0.98rem; margin: -0.4em 0 1.2em; }
 .plan-featured .plan-monthly { color: var(--blush-deep); }
 .plan li.plan-free { font-weight: 500; color: var(--rose-dark); }
