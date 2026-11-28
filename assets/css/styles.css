@@ -565,3 +565,115 @@ p { margin: 0 0 1em; }
   .searches li:nth-child(even) { margin-left: 0; }
   .marquee-track span { font-size: 1.3rem; }
 }
+
+/* =========================================================
+   Blog
+   ========================================================= */
+.site-nav a[aria-current="page"] { color: var(--rose-dark); }
+
+/* Date badge: peach circle with the day, month overlapping its edge */
+.date-badge {
+  --d: 92px;
+  position: relative; display: inline-block;
+  width: calc(var(--d) + 7.5em); height: calc(var(--d) + 4px);
+  text-decoration: none;
+}
+.date-circle {
+  position: absolute; left: 0; top: 0;
+  width: var(--d); height: var(--d); border-radius: 50%;
+  background: var(--blush);
+  display: grid; place-items: center;
+}
+.date-day {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: calc(var(--d) * 0.48); line-height: 1;
+  color: var(--plum); letter-spacing: -0.02em;
+  margin-top: -0.12em;
+}
+.date-day sup {
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 0.3em; letter-spacing: 0.04em; text-transform: uppercase;
+  vertical-align: super; margin-left: 1px; color: var(--rose-dark);
+}
+.date-month {
+  position: absolute; left: calc(var(--d) / 2); bottom: 2px;
+  font-family: var(--font-display); font-style: italic; font-size: 1.3rem; line-height: 1;
+  color: var(--rose-dark); white-space: nowrap;
+}
+.date-badge-lg { --d: 128px; }
+.date-badge-lg .date-month { font-size: 1.6rem; bottom: 4px; }
+
+/* Blog index */
+.blog-hero {
+  padding: clamp(50px, 8vw, 100px) 0 clamp(10px, 3vw, 30px);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 0%, rgba(243,220,213,0.75), transparent 70%),
+    var(--ivory);
+}
+.blog-hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); max-width: 16em; margin: 0 auto 0.5em; }
+.blog-hero .lede { margin: 0 auto; }
+.blog-list { padding-top: clamp(30px, 5vw, 60px); }
+
+.post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.post-card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid rgba(61,42,49,0.06);
+  border-radius: var(--radius-lg); padding: 30px 30px 28px;
+  box-shadow: var(--shadow-soft);
+  transition: transform .35s, box-shadow .35s;
+}
+.post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.post-card .date-badge { margin-bottom: 22px; }
+.post-cat { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: var(--sage); margin-bottom: 0.6em; }
+.post-card h2 { font-size: 1.65rem; line-height: 1.15; margin-bottom: 0.5em; }
+.post-card h2 a { text-decoration: none; }
+.post-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.post-card p:not(.post-cat) { color: var(--plum-soft); font-size: 0.97rem; flex: 1; }
+.post-more { font-size: 0.9rem; text-decoration: none; color: var(--rose-dark); font-weight: 500; }
+.post-more span { display: inline-block; transition: transform .3s; }
+.post-card:hover .post-more span { transform: translateX(4px); }
+
+/* Article */
+.article-head { max-width: 820px; padding-top: clamp(40px, 6vw, 80px); padding-bottom: 10px; }
+.back-link { display: inline-block; margin-bottom: 30px; font-size: 0.9rem; text-decoration: none; color: var(--plum-soft); }
+.back-link:hover { color: var(--rose-dark); }
+.article-head .date-badge { display: block; margin-bottom: 26px; }
+.article-head .eyebrow { margin-bottom: 1em; }
+.article-head h1 { font-size: clamp(2.3rem, 4.8vw, 3.8rem); }
+.standfirst { font-size: 1.25rem; color: var(--plum-soft); line-height: 1.6; }
+
+.prose { max-width: 820px; padding-bottom: clamp(50px, 7vw, 90px); }
+.prose > * { max-width: 700px; }
+.prose p, .prose li { font-size: 1.08rem; line-height: 1.8; }
+.prose h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); margin: 1.6em 0 0.5em; }
+.prose h3 { font-size: 1.45rem; margin: 1.4em 0 0.4em; }
+.prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1.3em; }
+.prose li { margin-bottom: 0.45em; }
+.prose ul li::marker { color: var(--rose); }
+.prose ol li::marker { color: var(--rose-dark); font-family: var(--font-display); font-weight: 600; }
+.prose strong { font-weight: 500; color: var(--plum); }
+.prose a { color: var(--rose-dark); text-decoration-color: var(--blush-deep); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.prose a:hover { text-decoration-color: var(--rose-dark); }
+
+.blog-cta { padding: clamp(40px, 6vw, 70px) 0; }
+.blog-cta-inner {
+  text-align: center; color: var(--ivory);
+  background: radial-gradient(ellipse 60% 80% at 0% 100%, rgba(185,119,111,0.35), transparent 70%), var(--plum);
+  border-radius: var(--radius-lg); padding: clamp(40px, 6vw, 70px) clamp(24px, 5vw, 60px);
+}
+.blog-cta-inner h2 em { color: var(--blush-deep); }
+.blog-cta-inner p { color: rgba(251,246,241,0.8); max-width: 34em; margin: 0 auto 1.8em; }
+
+.related { padding-top: 0; }
+.related-title { text-align: center; margin-bottom: 1.2em; }
+
+@media (max-width: 1024px) {
+  .post-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .post-grid { grid-template-columns: 1fr; }
+  .post-card { padding: 26px 24px 24px; }
+  .date-badge-lg { --d: 104px; }
+  .date-badge-lg .date-month { font-size: 1.35rem; }
+}
