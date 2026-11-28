@@ -415,6 +415,7 @@ p { margin: 0 0 1em; }
 .price { font-family: var(--font-display); font-size: 4rem; line-height: 1; margin: 0.4em 0 0.5em; }
 .price span { font-size: 1.8rem; vertical-align: top; margin-right: 2px; }
 .price small { font-family: var(--font-body); font-size: 0.9rem; color: var(--plum-soft); margin-left: 4px; }
+.price small.price-pre { margin: 0 6px 0 0; vertical-align: middle; font-style: italic; }
 .plan ul { list-style: none; padding: 0; margin: 0 0 30px; text-align: left; flex: 1; }
 .plan li { padding: 9px 0 9px 28px; border-bottom: 1px solid rgba(61,42,49,0.07); position: relative; font-size: 0.97rem; }
 .plan li::before { content: "✿"; position: absolute; left: 0; color: var(--rose); font-size: 0.85rem; top: 11px; }
