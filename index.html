@@ -45,7 +45,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="sprig" aria-hidden="true">❦</span> Built for wedding suppliers, by wedding suppliers</p>
+          <p class="sr-only">Built for wedding suppliers, by wedding suppliers</p>
           <h1>Your work is beautiful.<br><em>Your website should be too.</em></h1>
           <p class="lede">Studio DT1 designs, builds and grows websites for florists, photographers, venues, planners and makers, all on one simple monthly plan. We've stood on your side of the enquiry form, so we build sites that turn a browse into a booking.</p>
           <div class="hero-ctas">
@@ -60,7 +60,8 @@
         </div>
 
         <div class="hero-visual reveal" aria-hidden="true">
-          <div class="arch arch-back"></div>
+          <div class="hero-circle"></div>
+          <div class="browser-wrap">
           <div class="browser">
             <div class="browser-bar"><span></span><span></span><span></span><div class="browser-url">winterbornehireandstyling.co.uk</div></div>
             <div class="browser-body">
@@ -68,6 +69,18 @@
               <div class="mock-menu"><span>Bespoke Florals</span><span>Hire Collection</span><span>Our Services</span><span>Showroom</span><span>Contact</span></div>
               <img class="mock-shot" src="assets/img/winterborne-hero.jpg" alt="" width="469" height="237">
             </div>
+          </div>
+          <div class="roundel">
+            <svg viewBox="0 0 250 250">
+              <defs><path id="roundel-path" d="M125,125 m-98,0 a98,98 0 1,1 196,0 a98,98 0 1,1 -196,0"/></defs>
+              <circle cx="125" cy="125" r="123" class="roundel-bg"/>
+              <circle cx="125" cy="125" r="72" class="roundel-inner"/>
+              <g class="roundel-ring">
+                <text><textPath href="#roundel-path" textLength="612" lengthAdjust="spacing">BUILT FOR WEDDING SUPPLIERS ✿ BY WEDDING SUPPLIERS ✿</textPath></text>
+              </g>
+              <text x="125" y="141" text-anchor="middle" class="roundel-sprig">❦</text>
+            </svg>
+          </div>
           </div>
           <div class="float-card float-enquiry">
             <span class="dot"></span>
