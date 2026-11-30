@@ -927,3 +927,12 @@ p { margin: 0 0 1em; }
 }
 .case-body h3 { font-size: 1.45rem; color: var(--case-ink); margin: 1.4em 0 0.4em; }
 .case-body h3:first-child { margin-top: 0; }
+.case-cta { text-align: center; margin-top: 2em !important; }
+.case-visit {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0.75em 1.6em; border-radius: 999px;
+  border: 1px solid var(--case-ink); color: var(--case-ink);
+  font-size: 0.95rem; letter-spacing: 0.04em; text-decoration: none;
+  transition: background .3s, color .3s;
+}
+.case-visit:hover { background: var(--case-ink); color: var(--case-bg); }
