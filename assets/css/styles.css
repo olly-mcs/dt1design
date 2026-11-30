@@ -943,3 +943,10 @@ p { margin: 0 0 1em; }
 .features-extras .feature { flex: 0 1 calc((100% - 18px) / 2); }
 @media (max-width: 1024px) { .features-core .feature { flex-basis: calc((100% - 18px) / 2); } }
 @media (max-width: 640px) { .features-core .feature, .features-extras .feature { flex-basis: 100%; } }
+
+/* How it works: growth illustrations */
+.steps::before { display: none; }
+.step-art { height: 170px; margin: 0 auto 22px; display: flex; align-items: flex-end; justify-content: center; }
+.step-art img { height: 100%; width: auto; }
+@media (max-width: 900px) { .step-art { height: 140px; } }
+.step p { text-wrap: pretty; }
