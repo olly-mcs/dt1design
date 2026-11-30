@@ -950,3 +950,6 @@ p { margin: 0 0 1em; }
 .step-art img { height: 100%; width: auto; }
 @media (max-width: 900px) { .step-art { height: 140px; } }
 .step p { text-wrap: pretty; }
+/* Sound familiar? */
+.problems li { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; padding: 14px 26px; color: var(--plum); }
+@media (max-width: 560px) { .problems li { font-size: 1.1rem; border-radius: 999px; } }
