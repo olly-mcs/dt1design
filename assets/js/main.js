@@ -134,6 +134,78 @@
     typeSelect.addEventListener('change', syncOther);
   }
 
+  // Online questionnaire
+  var qForm = document.querySelector('.q-form');
+  if (qForm) {
+    var groups = qForm.querySelectorAll('.q-group');
+
+    groups.forEach(function (g) {
+      var boxes = g.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+      var other = g.querySelector('.q-other');
+      var otherInput = other && other.querySelector('input');
+      var toggle = g.querySelector('[data-other-toggle]');
+      var max = parseInt(g.getAttribute('data-max'), 10);
+
+      boxes.forEach(function (b) {
+        b.addEventListener('change', function () {
+          if (toggle && other) {
+            other.hidden = !toggle.checked;
+            otherInput.required = toggle.checked;
+            if (toggle.checked && b === toggle) otherInput.focus();
+          }
+          if (max) {
+            var checked = g.querySelectorAll('input:checked').length;
+            boxes.forEach(function (x) { if (!x.checked) x.disabled = checked >= max; });
+          }
+          clearError(g);
+        });
+      });
+    });
+
+    qForm.querySelectorAll('input[required]').forEach(function (inp) {
+      inp.addEventListener('input', function () { clearError(inp.closest('.q-field')); });
+    });
+
+    function setError(el, msg) {
+      el.classList.add('q-invalid');
+      var e = el.querySelector('.q-error');
+      if (e) { e.textContent = msg; e.hidden = false; }
+    }
+    function clearError(el) {
+      if (!el) return;
+      el.classList.remove('q-invalid');
+      var e = el.querySelector('.q-error');
+      if (e) e.hidden = true;
+    }
+
+    qForm.addEventListener('submit', function (ev) {
+      var firstBad = null;
+      qForm.querySelectorAll('.q-field:not(.q-group) input[required]').forEach(function (inp) {
+        if (!inp.checkValidity()) { setError(inp.closest('.q-field'), ''); firstBad = firstBad || inp; }
+      });
+      groups.forEach(function (g) {
+        if (g.hasAttribute('data-required-group') && !g.querySelector('input:checked')) {
+          setError(g, 'Please choose at least one option.');
+          firstBad = firstBad || g.querySelector('input');
+        }
+        var oi = g.querySelector('.q-other input');
+        if (oi && oi.required && !oi.value.trim()) {
+          setError(g, 'Please tell us a little more.');
+          firstBad = firstBad || oi;
+        }
+      });
+      var summary = qForm.querySelector('.q-summary');
+      if (firstBad) {
+        ev.preventDefault();
+        if (summary) { summary.textContent = 'Please fill in the required fields marked with an asterisk.'; summary.hidden = false; }
+        firstBad.closest('.q-field').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { firstBad.focus({ preventScroll: true }); }, 400);
+      } else if (summary) {
+        summary.hidden = true;
+      }
+    });
+  }
+
   // Footer year
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

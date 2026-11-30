@@ -823,12 +823,11 @@ p { margin: 0 0 1em; }
 }
 .skip-q-title { font-size: 0.75rem !important; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; color: var(--blush-deep) !important; margin-bottom: 0.6em; }
 .skip-q p:not(.skip-q-title) { font-size: 0.95rem !important; line-height: 1.65; margin-bottom: 1em; }
-.skip-q a { color: var(--ivory); text-underline-offset: 3px; text-decoration-color: rgba(251,246,241,0.4); }
+.skip-q a:not(.btn) { color: var(--ivory); text-underline-offset: 3px; text-decoration-color: rgba(251,246,241,0.4); }
 .skip-q-link { display: inline-flex; align-items: baseline; gap: 6px; font-size: 0.95rem; font-weight: 400; }
 .skip-q-link::before { content: "↓"; color: var(--blush-deep); }
 .skip-q-link span { font-size: 0.8rem; opacity: 0.7; }
 .skip-q-link:hover { color: var(--blush); }
-.contact-sign span { font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(251,246,241,0.7); }
 .contact-sign em { line-height: 1.3; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .field-other[hidden] { display: none; }
@@ -836,3 +835,93 @@ p { margin: 0 0 1em; }
 .contact-sign-dark { font-family: var(--font-display); font-size: 1.4rem; margin-top: 1.6em; }
 .contact-sign-dark em { color: var(--rose); font-size: 1.8rem; }
 .thanks-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+
+/* Handwritten sign-off and logo on dark backgrounds */
+.signature { font-family: "Allison", "Brush Script MT", cursive; font-size: 3.4rem; line-height: 1; margin: 0.1em 0 0.25em; font-weight: 400; }
+.contact .contact-sign .signature { color: var(--blush-deep); font-size: 3.4rem !important; }
+.contact-sign p { margin: 0; }
+.contact-sign > p:first-child { font-family: var(--font-display); font-size: 1.4rem; }
+.contact-sign .logo { margin-top: 18px; --logo-circle: 52px; }
+.logo-on-dark::before { background: var(--rose); opacity: 0.55; }
+.logo-on-dark .logo-text { color: var(--ivory); font-size: 1.4rem; }
+.logo-on-dark .logo-text em { color: var(--blush-deep); }
+.contact-sign-dark p { margin: 0; }
+.contact-sign-dark > p:first-child { font-family: var(--font-display); font-size: 1.4rem; }
+.contact-sign-dark .signature { color: var(--rose); }
+.skip-q .btn { margin: 4px 0 18px; }
+.skip-q-alt { font-size: 0.88rem !important; margin-bottom: 0.4em !important; opacity: 0.85; }
+
+/* =========================================================
+   Online questionnaire
+   ========================================================= */
+.q-hero { padding-bottom: 0; }
+.q-download { margin-top: 1.4em; font-size: 0.92rem; color: var(--plum-soft); }
+.q-download a { color: var(--rose-dark); text-underline-offset: 3px; }
+.q-wrap { padding-top: clamp(30px, 5vw, 56px); }
+.q-form {
+  max-width: 860px; margin: 0 auto;
+  background: var(--white); border: 1px solid rgba(61,42,49,0.06);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+  padding: clamp(28px, 5vw, 56px);
+}
+.q-required-note { font-size: 0.85rem; color: var(--plum-soft); text-align: right; margin: 0; }
+.req { color: var(--rose-dark); font-weight: 500; }
+.q-section { padding-top: 10px; margin-top: 26px; }
+.q-section h2 {
+  font-size: clamp(1.7rem, 3vw, 2.1rem); margin: 0 0 0.3em;
+  padding-bottom: 0.4em; border-bottom: 1px solid var(--blush-deep);
+}
+.q-section h2 span { font-style: italic; color: var(--rose); font-size: 0.8em; margin-right: 0.2em; }
+.q-intro { color: var(--plum-soft); font-size: 0.97rem; margin: 0.6em 0 0; }
+.q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 24px; margin-top: 22px; }
+.q-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.q-full { grid-column: 1 / -1; }
+.q-field > label, .q-group legend { font-weight: 500; font-size: 0.97rem; color: var(--plum); }
+.q-hint { display: block; font-weight: 300; font-style: italic; font-size: 0.85rem; color: var(--plum-soft); margin-top: 2px; }
+.q-field input[type="text"], .q-field input[type="email"], .q-field input[type="tel"], .q-field input[type="url"], .q-field textarea, .q-other input {
+  font: inherit; font-size: 1rem; color: var(--plum);
+  background: var(--ivory); border: 1px solid rgba(61,42,49,0.14);
+  border-radius: 12px; padding: 12px 14px; width: 100%;
+  transition: border-color .25s, background .25s, box-shadow .25s;
+}
+.q-field textarea { resize: vertical; min-height: 84px; }
+.q-field input:focus, .q-field textarea:focus, .q-other input:focus {
+  outline: none; border-color: var(--rose); background: var(--white); box-shadow: 0 0 0 3px rgba(233,196,186,0.5);
+}
+.q-group { border: 0; padding: 0; margin: 0; }
+.q-group legend { padding: 0; margin-bottom: 10px; }
+.q-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.q-opt { position: relative; cursor: pointer; }
+.q-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.q-opt span {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px;
+  border: 1px solid rgba(61,42,49,0.16); background: var(--ivory);
+  font-size: 0.93rem; transition: background .2s, border-color .2s, color .2s;
+}
+.q-opt span::before {
+  content: ""; width: 14px; height: 14px; border-radius: 4px;
+  border: 1px solid var(--rose); background: var(--white); flex: none;
+  transition: background .2s;
+}
+.q-opt input[type="radio"] + span::before { border-radius: 50%; }
+.q-opt:hover span { border-color: var(--rose); }
+.q-opt input:checked + span { background: var(--blush); border-color: var(--rose); color: var(--plum); }
+.q-opt input:checked + span::before { background: var(--rose); box-shadow: inset 0 0 0 2px var(--white); }
+.q-opt input:focus-visible + span { outline: 2px solid var(--rose); outline-offset: 2px; }
+.q-opt input:disabled + span { opacity: 0.45; cursor: not-allowed; }
+.q-other { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.q-other[hidden] { display: none; }
+.q-other label { font-size: 0.9rem; color: var(--plum-soft); }
+.q-error { color: #A3423A; font-size: 0.88rem; margin: 6px 0 0; }
+.q-invalid input, .q-field.q-invalid input { border-color: #C46A60 !important; }
+.q-group.q-invalid .q-opt span { border-color: #D9958C; }
+.q-submit { text-align: center; margin-top: 44px; padding-top: 34px; border-top: 1px solid rgba(61,42,49,0.08); }
+.q-submit .btn { min-width: 260px; }
+.q-summary { color: #A3423A; font-size: 0.95rem; margin-bottom: 18px; }
+.q-after { margin: 26px 0 0; font-family: var(--font-display); font-size: 1.3rem; }
+.q-submit .signature { color: var(--rose); }
+@media (max-width: 640px) {
+  .q-grid { grid-template-columns: 1fr; }
+  .q-submit .btn { width: 100%; min-width: 0; }
+}

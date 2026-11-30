@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website questionnaire | Studio DT1</title>
+  <meta name="description" content="Tell us about your wedding business, your website and your goals, and we'll reply with a fully thought-out response within 7 days.">
+  <meta property="og:title" content="Website questionnaire | Studio DT1">
+  <meta property="og:description" content="Tell us about your wedding business, your website and your goals, and we'll reply with a fully thought-out response within 7 days.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FBF6F1">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Allison&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="Studio DT1 home">
+        <span class="logo-text">Studio <em>DT1</em></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="../about/">About us</a>
+        <a href="../index.html#how">How it works</a>
+        <a href="../index.html#included">What's included</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../blog/">Blog</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a href="../index.html#contact" class="btn btn-small">Book a chat</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="about-hero q-hero">
+      <div class="container">
+        <p class="eyebrow">Website questionnaire</p>
+        <h1>Skip the questions. <em>Tell us everything.</em></h1>
+        <p class="lede">This is the quickest way to brief us fully on your business, your website and how you'd like to grow your online presence. Only a few questions are required. Answer the rest as fully as you like, and we'll come back to you with a fully thought-out response within 7 days.</p>
+        <p class="q-download">Prefer Word? <a href="../assets/docs/studio-dt1-website-questionnaire.docx" download>Download the questionnaire</a> and email it to <a href="mailto:hello@studiodt1.co.uk">hello@studiodt1.co.uk</a>.</p>
+      </div>
+    </section>
+
+    <section class="section q-wrap">
+      <div class="container">
+        <!-- Netlify Forms: submissions appear under Forms > questionnaire. Set email notifications to hello@studiodt1.co.uk in Netlify. -->
+        <form class="q-form" name="questionnaire" method="POST" action="/questionnaire/thank-you/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="questionnaire">
+          <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <p class="q-required-note"><span class="req">*</span> Required</p>
+
+        <section class="q-section">
+          <h2><span>01</span> About you</h2>
+          <div class="q-grid">
+          <div class="q-field">
+            <label for="q-name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input id="q-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="q-field">
+            <label for="q-business">Business name <span class="req" aria-hidden="true">*</span></label>
+            <input id="q-business" name="business" type="text" autocomplete="organization" required>
+          </div>
+          <div class="q-field">
+            <label for="q-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="q-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="q-field">
+            <label for="q-phone">Phone</label>
+            <input id="q-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="q-field">
+            <label for="q-website">Current website<span class="q-hint">If you have one</span></label>
+            <input id="q-website" name="website" type="text" autocomplete="url">
+          </div>
+          <div class="q-field">
+            <label for="q-social">Instagram / social handles</label>
+            <input id="q-social" name="social" type="text">
+          </div>
+          <div class="q-field">
+            <label for="q-location">Where are you based?</label>
+            <input id="q-location" name="location" type="text">
+          </div>
+          <div class="q-field">
+            <label for="q-years">Years in business</label>
+            <input id="q-years" name="years" type="text">
+          </div>
+          <fieldset class="q-field q-full q-group" data-required-group>
+            <legend>What do you do? <span class="req" aria-hidden="true">*</span><span class="q-hint">Tick all that apply</span></legend>
+            <div class="q-opts">
+              <label class="q-opt" for="q-type-florist"><input type="checkbox" id="q-type-florist" name="type[]" value="Florist"><span>Florist</span></label>
+              <label class="q-opt" for="q-type-cake-maker"><input type="checkbox" id="q-type-cake-maker" name="type[]" value="Cake maker"><span>Cake maker</span></label>
+              <label class="q-opt" for="q-type-planner"><input type="checkbox" id="q-type-planner" name="type[]" value="Planner"><span>Planner</span></label>
+              <label class="q-opt" for="q-type-venue"><input type="checkbox" id="q-type-venue" name="type[]" value="Venue"><span>Venue</span></label>
+              <label class="q-opt" for="q-type-bridalwear"><input type="checkbox" id="q-type-bridalwear" name="type[]" value="Bridalwear"><span>Bridalwear</span></label>
+              <label class="q-opt" for="q-type-hair-makeup"><input type="checkbox" id="q-type-hair-makeup" name="type[]" value="Hair &amp; makeup"><span>Hair &amp; makeup</span></label>
+              <label class="q-opt" for="q-type-musician-band"><input type="checkbox" id="q-type-musician-band" name="type[]" value="Musician / band"><span>Musician / band</span></label>
+              <label class="q-opt" for="q-type-caterer"><input type="checkbox" id="q-type-caterer" name="type[]" value="Caterer"><span>Caterer</span></label>
+              <label class="q-opt" for="q-type-photographer"><input type="checkbox" id="q-type-photographer" name="type[]" value="Photographer"><span>Photographer</span></label>
+              <label class="q-opt" for="q-type-videographer"><input type="checkbox" id="q-type-videographer" name="type[]" value="Videographer"><span>Videographer</span></label>
+              <label class="q-opt" for="q-type-something-else"><input type="checkbox" id="q-type-something-else" name="type[]" value="Something else" data-other-toggle><span>Something else</span></label>
+            </div>
+            <div class="q-other" hidden>
+              <label for="q-type-other-text">Please tell us more</label>
+              <input id="q-type-other-text" name="type-other" type="text">
+            </div>
+            <p class="q-error" role="alert" hidden></p>
+          </fieldset>
+          </div>
+        </section>
+        <section class="q-section">
+          <h2><span>02</span> Your business</h2>
+          <p class="q-intro">Help us understand what you offer and who you love working with.</p>
+          <div class="q-grid">
+          <div class="q-field q-full">
+            <label for="q-describe">Describe your business in a few sentences.<span class="q-hint">As you would to a couple at a wedding fair</span></label>
+            <textarea id="q-describe" name="describe" rows="3"></textarea>
+          </div>
+          <div class="q-field q-full">
+            <label for="q-ideal-couple">Who is your ideal couple?<span class="q-hint">Style of wedding, budget, the kind of people they are</span></label>
+            <textarea id="q-ideal-couple" name="ideal-couple" rows="3"></textarea>
+          </div>
+          <div class="q-field q-full">
+            <label for="q-areas">Which areas, counties or venues do you cover?</label>
+            <textarea id="q-areas" name="areas" rows="2"></textarea>
+          </div>
+          <div class="q-field">
+            <label for="q-weddings-per-year">Weddings per year<span class="q-hint">Roughly</span></label>
+            <input id="q-weddings-per-year" name="weddings-per-year" type="text">
+          </div>
+          <div class="q-field">
+            <label for="q-booking-value">Average booking value<span class="q-hint">Roughly</span></label>
+            <input id="q-booking-value" name="booking-value" type="text">
+          </div>
+          <div class="q-field q-full">
+            <label for="q-different">What makes you different from other suppliers near you?</label>
+            <textarea id="q-different" name="different" rows="3"></textarea>
+          </div>
+          <div class="q-field q-full">
+            <label for="q-competitors">Who do you see as your main competitors?<span class="q-hint">Names or websites</span></label>
+            <textarea id="q-competitors" name="competitors" rows="2"></textarea>
+          </div>
+          </div>
+        </section>
+        <section class="q-section">
+          <h2><span>03</span> Your current website</h2>
+          <p class="q-intro">Skip this section if you don&#x27;t have a website yet.</p>
+          <div class="q-grid">
+          <div class="q-field">
+            <label for="q-platform">Platform<span class="q-hint">e.g. Wix, Squarespace, WordPress</span></label>
+            <input id="q-platform" name="platform" type="text">
+          </div>
+          <div class="q-field">
+            <label for="q-managed-by">Who manages it now?</label>
+            <input id="q-managed-by" name="managed-by" type="text">
+          </div>
+          <div class="q-field q-full">
+            <label for="q-like">What do you like about your current website?</label>
+            <textarea id="q-like" name="like" rows="2"></textarea>
+          </div>
+          <div class="q-field q-full">
+            <label for="q-frustrations">What frustrates you, or what do you know needs to change?</label>
+            <textarea id="q-frustrations" name="frustrations" rows="3"></textarea>
+          </div>
+          <div class="q-field">
+            <label for="q-enquiries-per-month">Enquiries a month from your website<span class="q-hint">Roughly</span></label>
+            <input id="q-enquiries-per-month" name="enquiries-per-month" type="text">
+          </div>
+          <fieldset class="q-field q-full q-group">
+            <legend>Do you own your domain name?</legend>
+            <div class="q-opts">
+              <label class="q-opt" for="q-own-domain-yes"><input type="radio" id="q-own-domain-yes" name="own-domain" value="Yes"><span>Yes</span></label>
+              <label class="q-opt" for="q-own-domain-no"><input type="radio" id="q-own-domain-no" name="own-domain" value="No"><span>No</span></label>
+              <label class="q-opt" for="q-own-domain-not-sure"><input type="radio" id="q-own-domain-not-sure" name="own-domain" value="Not sure"><span>Not sure</span></label>
+            </div>
+            <p class="q-error" role="alert" hidden></p>
+          </fieldset>
+          <fieldset class="q-field q-full q-group">
+            <legend>Does your website take payments, bookings or store customer details?<span class="q-hint">This helps us plan secure hosting</span></legend>
+            <div class="q-opts">
+              <label class="q-opt" for="q-sensitive-data-no"><input type="radio" id="q-sensitive-data-no" name="sensitive-data" value="No"><span>No</span></label>
+              <label class="q-opt" for="q-sensitive-data-yes"><input type="radio" id="q-sensitive-data-yes" name="sensitive-data" value="Yes"><span>Yes</span></label>
+              <label class="q-opt" for="q-sensitive-data-not-sure"><input type="radio" id="q-sensitive-data-not-sure" name="sensitive-data" value="Not sure"><span>Not sure</span></label>
+            </div>
+            <p class="q-error" role="alert" hidden></p>
+          </fieldset>
+          </div>
+        </section>
+        <section class="q-section">
+          <h2><span>04</span> How couples find you</h2>
+          <div class="q-grid">
+          <fieldset class="q-field q-full q-group">
+            <legend>Where do most of your enquiries come from today?<span class="q-hint">Tick all that apply</span></legend>
+            <div class="q-opts">
+              <label class="q-opt" for="q-sources-google-search"><input type="checkbox" id="q-sources-google-search" name="sources[]" value="Google search"><span>Google search</span></label>
+              <label class="q-opt" for="q-sources-google-maps"><input type="checkbox" id="q-sources-google-maps" name="sources[]" value="Google Maps"><span>Google Maps</span></label>
+              <label class="q-opt" for="q-sources-instagram"><input type="checkbox" id="q-sources-instagram" name="sources[]" value="Instagram"><span>Instagram</span></label>
+              <label class="q-opt" for="q-sources-tiktok-pinterest"><input type="checkbox" id="q-sources-tiktok-pinterest" name="sources[]" value="TikTok / Pinterest"><span>TikTok / Pinterest</span></label>
+              <label class="q-opt" for="q-sources-wedding-directories"><input type="checkbox" id="q-sources-wedding-directories" name="sources[]" value="Wedding directories"><span>Wedding directories</span></label>
+              <label class="q-opt" for="q-sources-venue-recommendations"><input type="checkbox" id="q-sources-venue-recommendations" name="sources[]" value="Venue recommendations"><span>Venue recommendations</span></label>
+              <label class="q-opt" for="q-sources-other-suppliers"><input type="checkbox" id="q-sources-other-suppliers" name="sources[]" value="Other suppliers"><span>Other suppliers</span></label>
+              <label class="q-opt" for="q-sources-word-of-mouth"><input type="checkbox" id="q-sources-word-of-mouth" name="sources[]" value="Word of mouth"><span>Word of mouth</span></label>
+              <label class="q-opt" for="q-sources-wedding-fairs"><input type="checkbox" id="q-sources-wedding-fairs" name="sources[]" value="Wedding fairs"><span>Wedding fairs</span></label>
+              <label class="q-opt" for="q-sources-ai-assistants-e-g-chatgpt"><input type="checkbox" id="q-sources-ai-assistants-e-g-chatgpt" name="sources[]" value="AI assistants (e.g. ChatGPT)"><span>AI assistants (e.g. ChatGPT)</span></label>
+              <label class="q-opt" for="q-sources-not-sure"><input type="checkbox" id="q-sources-not-sure" name="sources[]" value="Not sure"><span>Not sure</span></label>
+              <label class="q-opt" for="q-sources-other"><input type="checkbox" id="q-sources-other" name="sources[]" value="Other" data-other-toggle><span>Other</span></label>
+            </div>
+            <div class="q-other" hidden>
+              <label for="q-sources-other-text">Please tell us more</label>
+              <input id="q-sources-other-text" name="sources-other" type="text">
+            </div>
+            <p class="q-error" role="alert" hidden></p>
+          </fieldset>
+          <fieldset class="q-field q-full q-group">
+            <legend>Do you have a Google Business Profile?</legend>
+            <div class="q-opts">
+              <label class="q-opt" for="q-google-profile-yes"><input type="radio" id="q-google-profile-yes" name="google-profile" value="Yes"><span>Yes</span></label>
+              <label class="q-opt" for="q-google-profile-no"><input type="radio" id="q-google-profile-no" name="google-profile" value="No"><span>No</span></label>
+              <label class="q-opt" for="q-google-profile-not-sure"><input type="radio" id="q-google-profile-not-sure" name="google-profile" value="Not sure"><span>Not sure</span></label>
+            </div>
+            <p class="q-error" role="alert" hidden></p>
+          </fieldset>
+          <div class="q-field q-full">
+            <label for="q-searches">Which searches would you love to appear for?<span class="q-hint">e.g. &quot;wedding florist Dorset&quot;, &quot;bridal alterations Crosby&quot;</span></label>
+            <textarea id="q-searches" name="searches" rows="3"></textarea>
+          </div>
+          </div>
+        </section>
+        <section class="q-section">
+          <h2><span>05</span> Goals</h2>
+          <p class="q-intro">What would make this project a success for you?</p>
+          <div class="q-grid">
+          <fieldset class="q-field q-full q-group" data-required-group data-max="3">
+            <legend>What matters most to you right now? <span class="req" aria-hidden="true">*</span><span class="q-hint">Tick up to three</span></legend>
+            <div class="q-opts">
+              <label class="q-opt" for="q-priorities-more-enquiries"><input type="checkbox" id="q-priorities-more-enquiries" name="priorities[]" value="More enquiries"><span>More enquiries</span></label>
+              <label class="q-opt" for="q-priorities-better-quality-enquiries"><input type="checkbox" id="q-priorities-better-quality-enquiries" name="priorities[]" value="Better-quality enquiries"><span>Better-quality enquiries</span></label>
+              <label class="q-opt" for="q-priorities-higher-value-bookings"><input type="checkbox" id="q-priorities-higher-value-bookings" name="priorities[]" value="Higher-value bookings"><span>Higher-value bookings</span></label>
+              <label class="q-opt" for="q-priorities-reaching-a-new-area"><input type="checkbox" id="q-priorities-reaching-a-new-area" name="priorities[]" value="Reaching a new area"><span>Reaching a new area</span></label>
+              <label class="q-opt" for="q-priorities-a-site-that-looks-the-part"><input type="checkbox" id="q-priorities-a-site-that-looks-the-part" name="priorities[]" value="A site that looks the part"><span>A site that looks the part</span></label>
+              <label class="q-opt" for="q-priorities-less-admin"><input type="checkbox" id="q-priorities-less-admin" name="priorities[]" value="Less admin"><span>Less admin</span></label>
+              <label class="q-opt" for="q-priorities-ranking-on-google"><input type="checkbox" id="q-priorities-ranking-on-google" name="priorities[]" value="Ranking on Google"><span>Ranking on Google</span></label>
+              <label class="q-opt" for="q-priorities-being-recommended-by-ai"><input type="checkbox" id="q-priorities-being-recommended-by-ai" name="priorities[]" value="Being recommended by AI"><span>Being recommended by AI</span></label>
+              <label class="q-opt" for="q-priorities-something-else"><input type="checkbox" id="q-priorities-something-else" name="priorities[]" value="Something else" data-other-toggle><span>Something else</span></label>
+            </div>
+            <div class="q-other" hidden>
+              <label for="q-priorities-other-text">Please tell us more</label>
+              <input id="q-priorities-other-text" name="priorities-other" type="text">
+            </div>
+            <p class="q-error" role="alert" hidden></p>
+          </fieldset>
+          <div class="q-field q-full">
+            <label for="q-twelve-months">Where would you like your business to be in 12 months?</label>
+            <textarea id="q-twelve-months" name="twelve-months" rows="3"></textarea>
+          </div>
+          </div>
+        </section>
+        <section class="q-section">
+          <h2><span>06</span> Brand &amp; style</h2>
+          <div class="q-grid">
+          <fieldset class="q-field q-full q-group">
+            <legend>Do you already have…<span class="q-hint">Tick all that apply</span></legend>
+            <div class="q-opts">
+              <label class="q-opt" for="q-assets-a-logo"><input type="checkbox" id="q-assets-a-logo" name="assets[]" value="A logo"><span>A logo</span></label>
+              <label class="q-opt" for="q-assets-brand-colours"><input type="checkbox" id="q-assets-brand-colours" name="assets[]" value="Brand colours"><span>Brand colours</span></label>
+              <label class="q-opt" for="q-assets-brand-fonts"><input type="checkbox" id="q-assets-brand-fonts" name="assets[]" value="Brand fonts"><span>Brand fonts</span></label>
+              <label class="q-opt" for="q-assets-professional-photography"><input type="checkbox" id="q-assets-professional-photography" name="assets[]" value="Professional photography"><span>Professional photography</span></label>
+              <label class="q-opt" for="q-assets-written-copy-you-love"><input type="checkbox" id="q-assets-written-copy-you-love" name="assets[]" value="Written copy you love"><span>Written copy you love</span></label>
+              <label class="q-opt" for="q-assets-client-testimonials"><input type="checkbox" id="q-assets-client-testimonials" name="assets[]" value="Client testimonials"><span>Client testimonials</span></label>
+            </div>
+            <p class="q-error" role="alert" hidden></p>
+          </fieldset>
+          <div class="q-field q-full">
+            <label for="q-three-words">Describe your brand in three words</label>
+            <input id="q-three-words" name="three-words" type="text">
+          </div>
+          <div class="q-field q-full">
+            <label for="q-websites-you-love">Websites you love (from any industry) and why.<span class="q-hint">Links are perfect</span></label>
+            <textarea id="q-websites-you-love" name="websites-you-love" rows="3"></textarea>
+          </div>
+          <div class="q-field q-full">
+            <label for="q-dont-want">Anything you definitely don&#x27;t want?</label>
+            <textarea id="q-dont-want" name="dont-want" rows="2"></textarea>
+          </div>
+          </div>
+        </section>
+        <section class="q-section">
+          <h2><span>07</span> Practicalities</h2>
+          <div class="q-grid">
+          <fieldset class="q-field q-full q-group">
+            <legend>Which plan are you most interested in?</legend>
+            <div class="q-opts">
+              <label class="q-opt" for="q-plan-starter-500"><input type="radio" id="q-plan-starter-500" name="plan" value="Starter (£500)"><span>Starter (£500)</span></label>
+              <label class="q-opt" for="q-plan-pro-800"><input type="radio" id="q-plan-pro-800" name="plan" value="Pro (£800)"><span>Pro (£800)</span></label>
+              <label class="q-opt" for="q-plan-signature-from-1-200"><input type="radio" id="q-plan-signature-from-1-200" name="plan" value="Signature (from £1,200)"><span>Signature (from £1,200)</span></label>
+              <label class="q-opt" for="q-plan-not-sure-yet"><input type="radio" id="q-plan-not-sure-yet" name="plan" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+            <p class="q-error" role="alert" hidden></p>
+          </fieldset>
+          <fieldset class="q-field q-full q-group">
+            <legend>Would any optional extras interest you?</legend>
+            <div class="q-opts">
+              <label class="q-opt" for="q-extras-monthly-edits"><input type="checkbox" id="q-extras-monthly-edits" name="extras[]" value="Monthly edits"><span>Monthly edits</span></label>
+              <label class="q-opt" for="q-extras-plain-english-reports"><input type="checkbox" id="q-extras-plain-english-reports" name="extras[]" value="Plain-English reports"><span>Plain-English reports</span></label>
+              <label class="q-opt" for="q-extras-date-check-enquiries"><input type="checkbox" id="q-extras-date-check-enquiries" name="extras[]" value="Date-check enquiries"><span>Date-check enquiries</span></label>
+              <label class="q-opt" for="q-extras-not-sure-yet"><input type="checkbox" id="q-extras-not-sure-yet" name="extras[]" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+            <p class="q-error" role="alert" hidden></p>
+          </fieldset>
+          <div class="q-field">
+            <label for="q-launch-date">Ideal launch date</label>
+            <input id="q-launch-date" name="launch-date" type="text">
+          </div>
+          <div class="q-field">
+            <label for="q-key-dates">Any key dates to work around?</label>
+            <input id="q-key-dates" name="key-dates" type="text">
+          </div>
+          <div class="q-field q-full">
+            <label for="q-anything-else">Anything else you&#x27;d like us to know?</label>
+            <textarea id="q-anything-else" name="anything-else" rows="4"></textarea>
+          </div>
+          </div>
+        </section>
+
+          <div class="q-submit">
+            <p class="q-summary" role="alert" hidden></p>
+            <button type="submit" class="btn">Send my questionnaire</button>
+            <p class="q-after">We'll come back to you within 7 days. With love,</p>
+            <p class="signature">Dawn &amp; Olly</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="../index.html" class="logo">
+          <span class="logo-text">Studio <em>DT1</em></span>
+        </a>
+        <p>Websites &amp; wedding SEO.<br>Built for wedding suppliers, by wedding suppliers.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../about/">About us</a>
+        <a href="../index.html#how">How it works</a>
+        <a href="../index.html#included">What's included</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../blog/">Blog</a>
+        <a href="../index.html#faq">FAQ</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="container footer-base">
+      <p>© <span id="year">2026</span> Studio DT1. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
