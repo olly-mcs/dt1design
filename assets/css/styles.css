@@ -936,3 +936,10 @@ p { margin: 0 0 1em; }
   transition: background .3s, color .3s;
 }
 .case-visit:hover { background: var(--case-ink); color: var(--case-bg); }
+/* Included: five core cards (3 + 2) and two extras, centred */
+.features-core, .features-extras { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.features-core .feature { flex: 0 1 calc((100% - 36px) / 3); }
+.features-extras { max-width: 760px; margin: 0 auto; }
+.features-extras .feature { flex: 0 1 calc((100% - 18px) / 2); }
+@media (max-width: 1024px) { .features-core .feature { flex-basis: calc((100% - 18px) / 2); } }
+@media (max-width: 640px) { .features-core .feature, .features-extras .feature { flex-basis: 100%; } }
