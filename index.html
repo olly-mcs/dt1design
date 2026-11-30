@@ -353,13 +353,19 @@
     <section class="section contact" id="contact">
       <div class="container contact-grid">
         <div class="contact-copy reveal">
-          <p class="eyebrow light">Let's chat</p>
           <h2>Ready to get <em>booked out?</em></h2>
           <p>Tell us a little about your business and we'll be in touch within one working day to arrange a free, no-pressure chat.</p>
-          <p class="contact-sign">With love,<br><em>Studio DT1</em></p>
+          <div class="skip-q">
+            <p class="skip-q-title">Skip the questions</p>
+            <p>Prefer to give us the full picture? Jump straight to our questionnaire. It's a simple way to brief us fully on how you'd like to improve your website and your online presence. Fill it in, email it to <a href="mailto:hello@studiodt1.co.uk">hello@studiodt1.co.uk</a>, and we'll come back to you with a fully thought-out response within 7 days.</p>
+            <a class="skip-q-link" href="assets/docs/studio-dt1-website-questionnaire.docx" download>Download the questionnaire <span>(Word, 15 KB)</span></a>
+          </div>
+          <p class="contact-sign">With love,<br><em>Dawn &amp; Ollie</em><br><span>Studio DT1</span></p>
         </div>
-        <!-- NOTE: Connect this form to a form service (e.g. Formspree, Netlify Forms) by setting the action attribute. -->
-        <form class="contact-form reveal" action="#" method="post">
+        <!-- Netlify Forms: submissions appear under Forms > contact once form detection is enabled. -->
+        <form class="contact-form reveal" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="field">
             <label for="name">Your name</label>
             <input id="name" name="name" type="text" autocomplete="name" required>
@@ -375,18 +381,22 @@
           <div class="field">
             <label for="type">What do you do?</label>
             <select id="type" name="type">
-              <option>Photographer</option>
-              <option>Videographer</option>
               <option>Florist</option>
-              <option>Venue</option>
-              <option>Planner</option>
-              <option>Stationer</option>
               <option>Cake maker</option>
+              <option>Planner</option>
+              <option>Venue</option>
               <option>Bridalwear</option>
               <option>Hair &amp; makeup</option>
               <option>Musician / band</option>
-              <option>Something else</option>
+              <option>Caterer</option>
+              <option>Photographer</option>
+              <option>Videographer</option>
+              <option value="Something else">Something else</option>
             </select>
+          </div>
+          <div class="field field-full field-other" hidden>
+            <label for="type-other">Tell us what you do</label>
+            <input id="type-other" name="type-other" type="text">
           </div>
           <div class="field field-full">
             <label for="message">Anything else? (optional)</label>

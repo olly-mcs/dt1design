@@ -120,14 +120,18 @@
     });
   });
 
-  // Contact form — placeholder handler until a form service is connected.
-  var form = document.querySelector('.contact-form');
-  if (form && form.getAttribute('action') === '#') {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var status = form.querySelector('.form-status');
-      if (status) status.textContent = 'Thank you! This form isn’t connected yet. Please email us for now.';
-    });
+  // Contact form: show a text box when "Something else" is chosen
+  var typeSelect = document.getElementById('type');
+  var otherField = document.querySelector('.field-other');
+  if (typeSelect && otherField) {
+    var otherInput = otherField.querySelector('input');
+    var syncOther = function () {
+      var show = typeSelect.value === 'Something else';
+      otherField.hidden = !show;
+      otherInput.required = show;
+      if (show) otherInput.focus();
+    };
+    typeSelect.addEventListener('change', syncOther);
   }
 
   // Footer year
