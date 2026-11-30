@@ -206,6 +206,56 @@
     });
   }
 
+  // Cookie banner
+  // Stores the visitor's choice on their device. Optional cookies (such as
+  // analytics) should only be loaded from loadOptionalCookies(), which runs
+  // when someone has clicked "Accept".
+  var CONSENT_KEY = 'dt1-cookie-consent';
+  var getConsent = function () {
+    try { return window.localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  };
+  var setConsent = function (value) {
+    try { window.localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
+  };
+  var loadOptionalCookies = function () {
+    // Add analytics here, for example Google Analytics, so it only loads
+    // after consent.
+    document.dispatchEvent(new CustomEvent('dt1:cookies-accepted'));
+  };
+  var privacyHref = (function () {
+    var about = document.querySelector('footer a[href$="about/"]');
+    return about ? about.getAttribute('href').replace(/about\/$/, 'privacy/#cookies') : '/privacy/#cookies';
+  })();
+  var showCookieBar = function () {
+    if (document.querySelector('.cookie-bar')) return;
+    var bar = document.createElement('div');
+    bar.className = 'cookie-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Cookie choices');
+    bar.innerHTML =
+      '<p>We use essential cookies to make our site work, and we\'d like to use analytics cookies to understand how it\'s used. ' +
+      'Read more in our <a href="' + privacyHref + '">privacy policy</a>.</p>' +
+      '<div class="cookie-actions">' +
+      '<button type="button" class="btn btn-small btn-decline" data-consent="declined">Decline</button>' +
+      '<button type="button" class="btn btn-small btn-light" data-consent="accepted">Accept</button>' +
+      '</div>';
+    bar.querySelectorAll('[data-consent]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var choice = b.getAttribute('data-consent');
+        setConsent(choice);
+        if (choice === 'accepted') loadOptionalCookies();
+        bar.remove();
+      });
+    });
+    document.body.appendChild(bar);
+  };
+  var consent = getConsent();
+  if (consent === 'accepted') loadOptionalCookies();
+  else if (!consent) showCookieBar();
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+    b.addEventListener('click', showCookieBar);
+  });
+
   // Footer year
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
