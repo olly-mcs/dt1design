@@ -1001,3 +1001,20 @@ p { margin: 0 0 1em; }
 @keyframes cookie-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cookie-bar { animation: none; } }
 @media (max-width: 560px) { .cookie-actions { width: 100%; } .cookie-actions .btn { flex: 1; } }
+
+/* Case study result roundels */
+.case-stats { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.case-stats li { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.case-stat-num {
+  width: 104px; height: 104px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--blush); color: var(--plum);
+  font-family: var(--font-display); font-weight: 500; font-size: 2.3rem; line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+.case-stat-label { font-size: 0.85rem; line-height: 1.4; color: color-mix(in srgb, var(--case-ink) 85%, transparent); max-width: 14em; text-wrap: balance; }
+@media (max-width: 560px) {
+  .case-stats { gap: 10px; }
+  .case-stat-num { width: 78px; height: 78px; font-size: 1.7rem; }
+  .case-stat-label { font-size: 0.75rem; }
+}
