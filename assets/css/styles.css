@@ -953,3 +953,4 @@ p { margin: 0 0 1em; }
 /* Sound familiar? */
 .problems li { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; padding: 14px 26px; color: var(--plum); }
 @media (max-width: 560px) { .problems li { font-size: 1.1rem; border-radius: 999px; } }
+.faq-list details p a { color: var(--rose-dark); text-underline-offset: 3px; }
