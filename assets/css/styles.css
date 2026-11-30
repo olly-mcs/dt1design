@@ -751,3 +751,65 @@ p { margin: 0 0 1em; }
 .feature-note sup, .feature h3 .fn-ref sup { color: var(--rose-dark); }
 @media (max-width: 1024px) { .features-3 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .features-3 { grid-template-columns: 1fr; max-width: 460px; } }
+
+/* =========================================================
+   Case study button + modal
+   ========================================================= */
+.case-btn {
+  display: block; margin: 26px auto 0;
+  font: inherit; font-size: 0.85rem; letter-spacing: 0.04em;
+  color: var(--plum); background: var(--ivory);
+  border: 1px solid var(--plum); border-radius: 999px;
+  padding: 0.6em 1.4em; cursor: pointer;
+  opacity: 0; transform: translateY(8px);
+  transition: background .3s, color .3s, opacity .5s ease, transform .6s cubic-bezier(.22,.8,.24,1);
+}
+.slide.is-active .case-btn { opacity: 1; transform: none; transition-delay: 0s, 0s, .45s, .45s; }
+.slide.is-leaving .case-btn { opacity: 0; transition-delay: 0s; }
+.case-btn:hover { background: var(--plum); color: var(--ivory); }
+
+.case-modal {
+  --case-bg: var(--plum); --case-ink: #FBF6F1; --case-accent: var(--blush-deep);
+  width: min(720px, calc(100% - 32px)); max-height: min(86vh, 900px);
+  padding: 0; border: 0; border-radius: var(--radius-lg);
+  background: var(--case-bg); color: var(--case-ink);
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+.case-modal::backdrop { background: rgba(61, 42, 49, 0.55); backdrop-filter: blur(4px); }
+.case-modal[open] { animation: case-in .45s cubic-bezier(.22,.8,.24,1); }
+.case-modal[open]::backdrop { animation: fade-in .35s ease; }
+@keyframes case-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.case-inner { max-height: inherit; overflow-y: auto; padding: clamp(36px, 6vw, 60px) clamp(24px, 6vw, 64px); }
+.case-close {
+  position: absolute; z-index: 2; top: 16px; right: 16px;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid currentColor; background: transparent; color: var(--case-ink);
+  font-size: 1.6rem; line-height: 1; cursor: pointer; opacity: 0.75;
+  transition: opacity .3s, background .3s;
+}
+.case-close:hover { opacity: 1; background: rgba(255,255,255,0.08); }
+.case-head { text-align: center; padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid color-mix(in srgb, var(--case-ink) 22%, transparent); }
+.case-logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; margin-bottom: 26px; }
+.case-logo b { font-family: var(--font-display); font-weight: 500; font-size: 2rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.case-logo em { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; margin-top: 6px; color: var(--case-accent); }
+.case-kicker { font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--case-accent); margin-bottom: 0.6em; }
+.case-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0; color: var(--case-ink); }
+.case-body p { color: color-mix(in srgb, var(--case-ink) 85%, transparent); font-size: 1.02rem; line-height: 1.8; }
+.case-body p:last-child { margin-bottom: 0; }
+
+/* Case study colours */
+.case-winterborne { --case-bg: #4A4C3B; --case-ink: #F6F1E9; --case-accent: #D9B9A0; }
+.case-redress { --case-bg: #1F342E; --case-ink: #F4EFE7; --case-accent: #CDBBA4; }
+
+@media (max-width: 560px) {
+  .case-inner { padding-top: 72px; }
+  .case-logo b { font-size: 1.5rem; }
+  .case-close { top: 12px; right: 12px; background: var(--case-bg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-modal[open], .case-modal[open]::backdrop { animation: none; }
+  .case-btn { transition: none; }
+}

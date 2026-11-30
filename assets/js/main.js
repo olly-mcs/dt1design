@@ -103,6 +103,23 @@
     });
   }
 
+  // Case study modals
+  document.querySelectorAll('[data-case]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dlg = document.getElementById(btn.getAttribute('data-case'));
+      if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+    });
+  });
+  document.querySelectorAll('.case-modal').forEach(function (dlg) {
+    dlg.querySelectorAll('[data-close]').forEach(function (c) {
+      c.addEventListener('click', function () { dlg.close(); });
+    });
+    // Close when clicking the dimmed area outside the box
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg) dlg.close();
+    });
+  });
+
   // Contact form — placeholder handler until a form service is connected.
   var form = document.querySelector('.contact-form');
   if (form && form.getAttribute('action') === '#') {
