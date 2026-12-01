@@ -256,6 +256,33 @@
     b.addEventListener('click', showCookieBar);
   });
 
+  // Slide between the wedding and business homepages
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-slide-to]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      var dir = link.getAttribute('data-slide-to'); // 'left' = new page arrives from the right
+      var href = link.href;
+      try { sessionStorage.setItem('dt1-slide', dir); } catch (err) {}
+      if (reduceMotion) return;
+      e.preventDefault();
+      var wipe = document.createElement('div');
+      wipe.className = 'page-wipe to-' + dir;
+      document.documentElement.appendChild(wipe);
+      document.documentElement.classList.add('leave-' + dir);
+      setTimeout(function () { window.location.href = href; }, 620);
+    });
+  });
+  if (/arrive-/.test(document.documentElement.className)) {
+    setTimeout(function () { document.documentElement.classList.remove('arrive-left', 'arrive-right'); }, 900);
+  }
+  // If the visitor comes back with the browser's back button, tidy up
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    document.documentElement.classList.remove('leave-left', 'leave-right', 'arrive-left', 'arrive-right');
+    document.querySelectorAll('.page-wipe').forEach(function (w) { w.remove(); });
+  });
+
   // Footer year
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

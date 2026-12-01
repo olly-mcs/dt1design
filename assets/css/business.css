@@ -1,0 +1,104 @@
+/* =========================================================
+   Studio DT1 for business — theme layer on top of styles.css
+   Palette: off-white #F1F4F0, slate #474C55, copper #C8946B,
+            lavender grey #818193
+   ========================================================= */
+
+.biz {
+  --ivory: #F1F4F0;
+  --cream: #E7EAE5;
+  --blush: #EBDDCF;        /* light copper tint (logo circle, peach button) */
+  --blush-deep: #D9B896;
+  --rose: #C8946B;         /* copper accent */
+  --rose-dark: #94633D;    /* copper dark enough for small text */
+  --sage: #818193;         /* lavender grey */
+  --sage-soft: #E3E4E8;
+  --plum: #474C55;         /* slate */
+  --plum-soft: #626771;
+  --gold: #C8946B;
+
+  --font-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  font-weight: 400;
+  font-size: 1.0625rem;
+}
+
+.biz h1, .biz h2, .biz h3 { font-weight: 400; letter-spacing: -0.015em; }
+.biz h1 em, .biz h2 em { color: var(--rose); }
+.biz .btn { font-weight: 600; letter-spacing: 0.02em; }
+.biz .eyebrow { font-weight: 600; color: var(--rose-dark); }
+.biz .card-num, .biz .q-section h2 span { font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.1em; color: var(--rose); }
+.biz .site-header { background: rgba(241, 244, 240, 0.88); }
+
+/* ---------- Hero: central copy over drifting circles ---------- */
+.biz-hero {
+  position: relative; overflow: hidden;
+  min-height: min(88vh, 860px);
+  display: grid; place-items: center;
+  padding: clamp(70px, 10vw, 120px) 0;
+  text-align: center;
+  background: var(--ivory);
+}
+.biz-hero-inner { position: relative; z-index: 2; max-width: 900px; }
+.biz-hero h1 { font-size: clamp(3.2rem, 8vw, 6.6rem); line-height: 0.98; margin-bottom: 0.4em; }
+.biz-hero .lede { margin: 0 auto; max-width: 38em; }
+.biz-hero .lede-strong { margin-top: 1.1em; }
+.biz-hero .hero-ctas, .biz-hero .hero-points { justify-content: center; }
+
+.biz-shapes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.biz-shapes .shape { position: absolute; display: block; }
+.shape path, .shape circle { transform-box: fill-box; }
+.shape-1 { width: clamp(220px, 30vw, 420px); left: -6%; top: 8%; fill: var(--rose); opacity: 0.9; animation: drift-a 22s ease-in-out infinite; }
+.shape-2 { width: clamp(200px, 26vw, 360px); right: -5%; top: -6%; fill: var(--plum); opacity: 0.92; animation: drift-b 26s ease-in-out infinite; }
+.shape-3 { width: clamp(120px, 14vw, 200px); right: 9%; bottom: 6%; fill: var(--sage); opacity: 0.85; animation: drift-c 18s ease-in-out infinite; }
+.shape-4 { width: clamp(140px, 16vw, 240px); left: 12%; bottom: -4%; fill: var(--plum); opacity: 0.9; animation: spin-slow 60s linear infinite; }
+.shape-5 { width: clamp(380px, 52vw, 760px); left: 50%; top: 50%; translate: -50% -50%; fill: none; stroke: var(--rose); opacity: 0.45; animation: breathe 14s ease-in-out infinite; }
+.shape-6 { width: clamp(80px, 7vw, 110px); left: 24%; bottom: 10%; fill: var(--rose); opacity: 0.55; animation: drift-c 20s ease-in-out infinite reverse; }
+
+/* soften the shapes behind the copy so it stays readable */
+.biz-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 30% 36% at 50% 50%, rgba(241,244,240,0.9) 0%, rgba(241,244,240,0.9) 60%, rgba(241,244,240,0) 100%);
+}
+
+@keyframes drift-a { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(30px,-24px) rotate(12deg); } }
+@keyframes drift-b { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(-36px,30px) rotate(-14deg); } }
+@keyframes drift-c { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-20px,-30px) scale(1.08); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes breathe { 0%,100% { transform: scale(1); opacity: 0.45; } 50% { transform: scale(1.06); opacity: 0.25; } }
+
+@media (max-width: 760px) {
+  .biz-hero { min-height: auto; }
+  .biz-shapes .shape-1 { left: -38%; top: -2%; }
+  .biz-shapes .shape-2 { right: -34%; top: -6%; }
+  .biz-shapes .shape-3 { right: -14%; bottom: -2%; }
+  .biz-shapes .shape-4 { left: -16%; bottom: -8%; }
+  .biz-shapes .shape-6 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .biz-shapes .shape { animation: none; }
+}
+
+/* ---------- How it works: geometric growth ---------- */
+.biz-step svg { height: 100%; width: auto; }
+.fill-copper { fill: var(--rose); }
+.fill-slate { fill: var(--plum); }
+.fill-lavender { fill: var(--sage); }
+.fill-bg { fill: var(--cream); }
+.biz .step-art { height: 120px; }
+
+/* ---------- Section backgrounds that were tinted pink ---------- */
+.biz .pricing { background: radial-gradient(ellipse 50% 40% at 50% 0%, rgba(200,148,107,0.16), transparent 70%), var(--ivory); }
+.biz .contact { background: radial-gradient(ellipse 50% 60% at 0% 100%, rgba(200,148,107,0.28), transparent 70%), var(--plum); }
+.biz .feature svg { background: var(--blush); }
+.biz .feature:hover { background: var(--blush); }
+.biz .feature:hover svg { background: var(--ivory); }
+.biz .problems li { font-family: var(--font-display); font-style: normal; }
+
+/* Sign-off without the handwriting font */
+.biz-sign > p:first-child { font-family: var(--font-display); font-size: 1.3rem; }
+.biz-names { font-family: var(--font-display); font-style: italic; font-size: 2rem !important; color: var(--blush-deep); margin: 0.1em 0 0.3em !important; }
+.biz .logo-on-dark::before { background: var(--rose); opacity: 0.6; }
+
+/* Cookie banner and thank-you page pick up the slate automatically */
